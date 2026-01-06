@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .main {
+        width: 100%;
+        height: 100;
+        /* height: max-content; */
+        /* background-color: rgb(255, 255, 255); */
+        display: flex;
+      }
+      .primary {
+        width: 100vw;
+        height: 100vh;
+        /* background-color: #ddd; */
+        display: flex;
+        /* justify-content: space-around; */
+        gap: 10%;
+        /* position: fixed; */
+      }
+      .menu {
+        width: 20%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        background-color: #8b00d7;
+        flex-shrink: 1;
+        position: fixed;
+      }
+      .cre-btn {
+        position: fixed;
+      }
+
+      .btn {
+        display: flex;
+        flex-direction: column;
+        width: 60%;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .btn button {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        background: #a100ff;
+        color: #fff;
+        transition: 0.3s;
+      }
+
+      .btn button:hover {
+        background: #3730a3;
+      }
+
+      .view {
+        width: 100%;
+        /* height: 100%; */
+        /* background-color: #9e2a2a; */
+        display: flex;
+        flex-direction: row-reverse;
+        /* justify-content: space-around;  */
+        /* justify-content: center;  */
+        /* align-items: center; */
+      }
+      .view .create-view {
+        width: 590;
+        display: flex;
+        justify-content: flex-end;
+        padding: 8px 16px;
+        border: none;
+        height: 50px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        background: #a100ff;
+        color: #fff;
+        margin: 20px;
+        transition: 0.3s;
+      }
+      .view button:hover {
+        background: #3730a3;
+      }
+      .post {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+        background: #f2f2f2;
+        margin-top: 10%;
+      }
+
+      /* MAIN POST WRAPPER */
+      .post {
+        padding: 20px;
+        background: #f3f3f3;
+        width: 70%;
+        margin: auto;
+        margin-left: 20%;
+      }
+
+      /* SINGLE POST CARD */
+      .profile {
+        background: #ffffff;
+        padding: 15px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column; /* IMPORTANT */
+        gap: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* PROFILE ROW */
+      .image {
+        width: 45px;
+        height: 45px;
+        background: #d1d1d1;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .image img {
+        width: 100%;
+        border-radius: 50%;
+        height: -webkit-fill-available;
+      }
+
+      .name p {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      /* TITLE */
+      .titile {
+        font-size: 18px;
+        font-weight: bold;
+        color: #222;
+      }
+
+      /* BODY */
+      .body {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #444;
+      }
+
+      /* COMMENT SECTION */
+      .comman {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #ddd;
+      }
+
+      .comman p {
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      /* SINGLE COMMENT */
+      .com {
+        background: #f7f7f7;
+        padding: 8px;
+        border-radius: 6px;
+        margin-bottom: 6px;
+        font-size: 13px;
+      }
+
+      /* AUTHOR (EMPTY NOW) */
+      .aotor-name {
+        font-size: 12px;
+        color: #777;
+      }
+
+      .pop-up {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        display: none;
+      }
+
+      /* POPUP BOX */
+      .container {
+        background: #ffffff;
+        width: 400px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+      }
+
+      /* FORM AREA */
+      .create-post {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      /* LABEL */
+      .create-post label {
+        font-weight: 600;
+        color: #333;
+      }
+
+      /* INPUT & TEXTAREA */
+      .create-title,
+      .create-para {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        outline: none;
+      }
+
+      .create-title:focus,
+      .create-para:focus {
+        border-color: #4f46e5;
+      }
+
+      /* TEXTAREA HEIGHT */
+      .create-para {
+        resize: none;
+        height: 120px;
+      }
+
+      /* BUTTON AREA */
+      .post-btn {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      /* CANCEL BUTTON */
+      .cancel {
+        padding: 8px 14px;
+        background: #e5e7eb;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      .cancel:hover {
+        background: #d1d5db;
+      }
+
+      /* POST BUTTON */
+      .ok {
+        padding: 8px 16px;
+        background: #4f46e5;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      .ok:hover {
+        background: #4338ca;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <div class="primary">
+        <div class="menu">
+          <div class="btn">
+            <button class="open">Posts</button><button>Reels</button>
+          </div>
+        </div>
+        <div class="view">
+          <div class="post"></div>
+          <div class="cre-btn"><button class="create-view">Create</button></div>
+        </div>
+      </div>
+
+      <div class="pop-up">
+        <div class="container">
+          <div class="create-post">
+            <label for="title">Title</label>
+            <input
+              type="text"
+              id="create-title"
+              class="create-title"
+              placeholder="Enter post title"
+            />
+
+            <label for="create-para">Body</label>
+            <textarea
+              id="create-para"
+              class="create-para"
+              placeholder="Enter post Body"
+            ></textarea>
+          </div>
+
+          <div class="post-btn">
+            <button class="cancel">cancel</button>
+            <button class="ok">Post</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
